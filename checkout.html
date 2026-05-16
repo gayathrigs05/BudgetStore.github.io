@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Student Budget Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+
+<div class="cart-container">
+    <h2>Checkout</h2>
+
+    <div style="display:grid; grid-template-columns:1fr 380px; gap:24px; align-items:start;">
+
+        <div>
+            <h3>Order Summary</h3>
+            <table>
+                <thead>
+                    <tr><th>Product</th><th>Qty</th><th>Price</th></tr>
+                </thead>
+                <tbody id="checkoutItems">
+                <!-- rendered by script.js -->
+                </tbody>
+            </table>
+
+            <h3>Total: <span id="checkoutTotal">₹0</span></h3>
+        </div>
+
+        <div>
+            <h3>Shipping & Payment</h3>
+            <form id="checkoutForm">
+                <input name="name" type="text" placeholder="Full name" required>
+                <input name="email" type="email" placeholder="Email address" required>
+                <input name="address" type="text" placeholder="Street address" required>
+                <input name="city" type="text" placeholder="City">
+                <input name="postal" type="text" placeholder="Postal / ZIP">
+
+                <label for="payment">Payment method</label>
+                <select name="payment" id="payment">
+                    <option value="COD">Cash on Delivery</option>
+                    <option value="CARD">Card (offline)</option>
+                </select>
+
+                <input name="cardNumber" type="text" placeholder="Card number (optional)">
+
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+
+    </div>
+
+    <p style="margin-top:18px"><a href="products.html">Continue shopping</a></p>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    // render summary and wire form if present
+    if (document.getElementById('checkoutItems')) {
+        if (typeof renderCheckout === 'function') renderCheckout();
+        if (typeof wireCheckoutForm === 'function') wireCheckoutForm();
+    }
+});
+</script>
+
+</body>
+</html>

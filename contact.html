@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 Student Budget Store</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="login.html">Login</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="contact-section">
+
+    <div class="contact-box">
+
+        <h2>Contact Us</h2>
+
+        <p class="contact-text">
+            Have questions or feedback? Send us a message.
+        </p>
+
+        <form id="contactForm">
+
+            <input id="name" name="name" type="text" placeholder="Enter Your Name" required>
+
+            <input id="email" name="email" type="email" placeholder="Enter Your Email" required>
+
+            <input id="subject" name="subject" type="text" placeholder="Subject" required>
+
+            <textarea id="message" name="message" rows="5" placeholder="Enter Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var form = document.getElementById('contactForm');
+  if (!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var subject = document.getElementById('subject').value.trim();
+    var message = document.getElementById('message').value.trim();
+    if (!name || !email || !message) {
+      alert('Please complete required fields.');
+      return;
+    }
+    // Fallback to mail client. Replace support@example.com with your address.
+    var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + message);
+    window.location.href = 'mailto:support@example.com?subject=' + encodeURIComponent(subject || 'Contact Form') + '&body=' + body;
+  });
+});
+</script>
+
+</body>
+</html>

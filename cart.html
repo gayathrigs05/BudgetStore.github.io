@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Student Budget Store</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Cart</h1>
+</header>
+
+<div class="cart-container">
+
+    <h2>Your Cart</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody id="cartItems">
+        <!-- cart rows will be rendered here from localStorage -->
+        </tbody>
+    </table>
+
+    <h3>Total: <span id="cartTotalAmount">₹0</span></h3>
+
+    <button class="checkout-btn">Checkout</button>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

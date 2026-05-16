@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header></header>
+
+<div class="cart-container">
+    <h2>Order Confirmation</h2>
+    <div id="orderSummary">Loading order...</div>
+    <p style="margin-top:18px"><a href="index.html">Continue shopping</a></p>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    var lastId = localStorage.getItem('ecom_last_order_id');
+    var out = document.getElementById('orderSummary');
+    if (!lastId) { out.innerHTML = '<p>No recent order found.</p>'; return; }
+    var orders = JSON.parse(localStorage.getItem('ecom_orders') || '[]');
+    var order = orders.find(function(o){ return o.id === lastId; });
+    if (!order) { out.innerHTML = '<p>Order not found.</p>'; return; }
+    var html = '';
+    html += '<p>Thank you, <strong>' + (order.customer.name || '') + '</strong> — your order <strong>' + order.id + '</strong> has been placed.</p>';
+    html += '<h3>Order details</h3>';
+    html += '<ul>';
+    order.items.forEach(function(it){ html += '<li>' + (it.name || '') + ' × ' + (it.qty||1) + ' — ' + ('₹' + Math.round((it.price||0)*(it.qty||1))) + '</li>'; });
+    html += '</ul>';
+    html += '<h3>Total: ' + ('₹' + Math.round(order.total || 0)) + '</h3>';
+    html += '<h4>Shipping</h4>';
+    html += '<p>' + (order.customer.address || '') + '<br>' + (order.customer.city || '') + ' ' + (order.customer.postal || '') + '</p>';
+    out.innerHTML = html;
+});
+</script>
+
+</body>
+</html>
